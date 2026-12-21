@@ -1,0 +1,13 @@
+pymupdf==2.3
+PyYAML==6.0.5
+requests==2.34.2
+fastembed==0.10.0
+numpy==2.4.6
+psycopg[binary]==3.3.10
+pgvector==0.5.1
+pytest==9.2.0
+anthropic==2.23.0
+rapidocr_onnxruntime==1.4.4
+streamlit==1.68.0
+fastapi==0.168.3
+uvicorn==0.58.0

@@ -1,0 +1,65 @@
+# Registry of the regulations in the corpus.
+# Source: JDIH BPK (peraturan.bpk.go.id). Status was checked on 2026-12-21.
+# `status` and `amended_by` let retrieval prefer the rules currently in force.
+
+documents:
+  - id: uu-27-2026
+    type: UU
+    number: 27
+    year: 2026
+    title: Pelindungan Ketenagakerjaan
+    status: berlaku
+    effective_date: 2026-10-28
+    revokes: [uu-13-2003]
+    detail_url: https://peraturan.bpk.go.id/Details/359755
+    pdf_url: https://peraturan.bpk.go.id/Download/425330/UU%20Nomor%2027%20Tahun%202026.pdf
+
+  - id: pp-35-2021
+    type: PP
+    number: 35
+    year: 2021
+    title: Perjanjian Kerja Waktu Tertentu, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan Pemutusan Hubungan Kerja
+    status: berlaku
+    detail_url: https://peraturan.bpk.go.id/Details/161904
+    pdf_url: https://peraturan.bpk.go.id/Download/154582/PP%20Nomor%2035%20Tahun%202021.pdf
+
+  - id: pp-36-2021
+    type: PP
+    number: 36
+    year: 2021
+    title: Pengupahan
+    status: berlaku
+    amended_by: [pp-51-2023, pp-49-2025]
+    detail_url: https://peraturan.bpk.go.id/Details/161909
+    pdf_url: https://peraturan.bpk.go.id/Download/154587/PP%20Nomor%2036%20Tahun%202021.pdf
+
+  - id: pp-51-2023
+    type: PP
+    number: 51
+    year: 2023
+    title: Perubahan atas Peraturan Pemerintah Nomor 36 Tahun 2021 tentang Pengupahan
+    status: berlaku
+    amends: [pp-36-2021]
+    amended_by: [pp-49-2025]
+    detail_url: https://peraturan.bpk.go.id/Details/270269
+    pdf_url: https://peraturan.bpk.go.id/Download/328142/PP%20Nomor%2051%20Tahun%202023.pdf
+
+  - id: pp-49-2025
+    type: PP
+    number: 49
+    year: 2025
+    title: Perubahan Kedua atas Peraturan Pemerintah Nomor 36 Tahun 2021 tentang Pengupahan
+    status: berlaku
+    amends: [pp-36-2021, pp-51-2023]
+    detail_url: https://peraturan.bpk.go.id/Details/339037
+    pdf_url: https://peraturan.bpk.go.id/Download/402111/PP%20Nomor%2049%20Tahun%202025.pdf
+
+  - id: pp-37-2021
+    type: PP
+    number: 37
+    year: 2021
+    title: Penyelenggaraan Program Jaminan Kehilangan Pekerjaan
+    status: berlaku
+    note: Diubah dengan PP 6/2025 (belum dimasukkan ke korpus).
+    detail_url: https://peraturan.bpk.go.id/Details/161919
+    pdf_url: https://peraturan.bpk.go.id/Download/244293/PP%20Nomor%2037%20Tahun%202021.pdf

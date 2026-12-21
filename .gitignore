@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Regulation PDFs are re-downloadable with scripts/download.py; chunks are rebuilt from them.
+data/raw/
+data/processed/
+.cache/

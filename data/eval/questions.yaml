@@ -1,0 +1,406 @@
+# HR Copilot evaluation set, v1 (draft, 2026-12-21)
+#
+# Each item: a question as HR staff would ask it, the Pasal that answer it, and a short reference answer
+# taken from the regulation text.
+#
+#   relevant  "doc_id#pasal" in the body (batang tubuh) of a regulation. The first is the primary source.
+#             Empty for questions the corpus cannot answer: there the system should say so.
+#   category  fakta           a fact stated in one Pasal
+#             kosakata        asked in everyday words (kontrak, gaji, resign, outsourcing) the law does not use
+#             konflik         an older PP says something else; the newer UU prevails (UU 27/2026 Pasal 310)
+#             versi           a PP Pasal amended by a later PP; the newest version is correct
+#             korpus-terbatas the corpus answer may be outdated by a regulation not yet in the corpus
+#             tidak-terjawab  not answerable from the corpus
+#   verified  set to true once a person has checked the answer against the PDF.
+#   note      why an item changed. A PP Pasal that says the same as the UU counts as relevant; one that
+#             contradicts the UU never does.
+#
+# Changes after the first run were made only where another Pasal states the same rule as the key.
+# Because they were made after seeing results, scores on this set are somewhat optimistic; a held-out
+# set written without looking at retrieval output is planned.
+
+items:
+  # --- Hubungan kerja: PKWT, PKWTT, alih daya (UU 27/2026 BAB XI) ---
+  - id: q01
+    question: Berapa lama maksimal kontrak kerja PKWT dan berapa kali boleh diperpanjang?
+    category: konflik
+    relevant: [uu-27-2026#82]
+    answer: >
+      Paling lama 2 tahun, dan hanya dapat diperpanjang 2 kali, masing-masing paling lama 1 tahun
+      (UU 27/2026 Pasal 82 ayat 2). PP 35/2021 Pasal 8 (paling lama 5 tahun) bertentangan dengan UU 27/2026,
+      sehingga tidak berlaku lagi untuk hal ini (UU 27/2026 Pasal 310).
+    verified: false
+
+  - id: q02
+    question: Kapan perusahaan harus memberi tahu karyawan kontrak bahwa kontraknya akan diperpanjang?
+    category: kosakata
+    relevant: [uu-27-2026#82]
+    answer: Secara tertulis paling lambat 7 hari sebelum PKWT berakhir (UU 27/2026 Pasal 82 ayat 3).
+    verified: false
+
+  - id: q03
+    question: Bolehkah karyawan kontrak diberi masa probation?
+    category: kosakata
+    relevant: [uu-27-2026#86]
+    answer: >
+      Tidak. PKWT tidak dapat mensyaratkan masa percobaan; jika disyaratkan, masa percobaan batal demi hukum
+      dan masa kerja tetap dihitung (UU 27/2026 Pasal 86).
+    verified: false
+
+  - id: q04
+    question: Berapa lama masa percobaan untuk karyawan tetap dan berapa gaji minimal selama masa percobaan?
+    category: kosakata
+    relevant: [uu-27-2026#92]
+    answer: >
+      Paling lama 3 bulan. Selama masa percobaan upah paling sedikit 75% dari upah jabatan tersebut dan tidak
+      di bawah upah minimum, plus jaminan sosial; masa percobaan dihitung sebagai masa kerja (UU 27/2026 Pasal 92).
+    verified: false
+
+  - id: q05
+    question: Berapa besar uang kompensasi untuk pekerja PKWT yang kontraknya 12 bulan?
+    category: fakta
+    relevant: [pp-35-2021#16, uu-27-2026#88]
+    answer: >
+      1 bulan upah untuk PKWT 12 bulan terus-menerus; masa kerja lain dihitung proporsional (masa kerja/12 x
+      1 bulan upah) (PP 35/2021 Pasal 16). UU 27/2026 Pasal 88 mewajibkan uang kompensasi sesuai masa kerja.
+    verified: false
+
+  - id: q06
+    question: Jika perusahaan mengakhiri kontrak PKWT sebelum waktunya, apa yang harus dibayar?
+    category: konflik
+    relevant: [uu-27-2026#90]
+    answer: >
+      Pihak yang mengakhiri wajib membayar ganti rugi sebesar upah pekerja sampai batas waktu berakhirnya
+      jangka waktu perjanjian kerja (UU 27/2026 Pasal 90). PP 35/2021 Pasal 17 hanya mewajibkan uang
+      kompensasi sesuai masa kerja yang telah dijalani; itu bertentangan dengan UU 27/2026 (Pasal 310).
+    verified: false
+    note: Revised after the first evaluation run (2026-12-21) - category fakta -> konflik; PP 35/2021 Pasal 17 sets a different remedy.
+
+  - id: q07
+    question: Apakah perusahaan boleh menahan ijazah karyawan sebagai jaminan?
+    category: kosakata
+    relevant: [uu-27-2026#78]
+    answer: >
+      Dilarang, kecuali untuk ijazah atau dokumen yang diperoleh lewat pendidikan dan pelatihan yang dibiayai
+      pemberi kerja berdasarkan perjanjian kerja tertulis (UU 27/2026 Pasal 78).
+    verified: false
+
+  - id: q08
+    question: Apa akibatnya jika pekerja outsourcing dipakai untuk pekerjaan yang berhubungan langsung dengan produksi?
+    category: kosakata
+    relevant: [uu-27-2026#98]
+    answer: >
+      Demi hukum hubungan kerjanya beralih menjadi hubungan kerja dengan perusahaan pemberi pekerjaan
+      (UU 27/2026 Pasal 98 ayat 1).
+    verified: false
+
+  # --- Waktu kerja, lembur, istirahat, cuti (UU 27/2026 BAB XIII Bagian Kesatu) ---
+  - id: q09
+    question: Berapa jam kerja normal dalam seminggu?
+    category: fakta
+    relevant: [uu-27-2026#115, pp-35-2021#21]
+    answer: >
+      40 jam per minggu: 7 jam per hari untuk 6 hari kerja, atau 8 jam per hari untuk 5 hari kerja
+      (UU 27/2026 Pasal 115 ayat 2; sama dengan PP 35/2021 Pasal 21).
+    verified: false
+    note: Revised after the first evaluation run (2026-12-21) - added pp-35-2021#21, which states the same working hours.
+
+  - id: q10
+    question: Berapa jam maksimal lembur per hari dan per minggu?
+    category: fakta
+    relevant: [uu-27-2026#116, pp-35-2021#26]
+    answer: Paling lama 4 jam per hari dan 18 jam per minggu (UU 27/2026 Pasal 116 ayat 1; PP 35/2021 Pasal 26).
+    verified: false
+
+  - id: q11
+    question: Bagaimana cara menghitung upah lembur?
+    category: fakta
+    relevant: [uu-27-2026#116, pp-35-2021#31, pp-35-2021#32]
+    note: Revised after the first evaluation run (2026-12-21) - added pp-35-2021#32 (hourly wage = 1/173 of monthly wage).
+    answer: >
+      Jam lembur pertama 1,5 kali upah sejam, jam berikutnya 2 kali upah sejam; upah sejam = (upah pokok +
+      tunjangan tetap) / 173 (UU 27/2026 Pasal 116 ayat 2-3).
+    verified: false
+
+  - id: q12
+    question: Berapa hari cuti tahunan yang wajib diberikan perusahaan?
+    category: fakta
+    relevant: [uu-27-2026#118]
+    answer: >
+      Paling sedikit 12 hari kerja setelah pekerja bekerja 12 bulan terus-menerus (UU 27/2026 Pasal 118 ayat 5).
+    verified: false
+
+  - id: q13
+    question: Apakah cuti bersama boleh memotong jatah cuti tahunan karyawan?
+    category: kosakata
+    relevant: [uu-27-2026#118]
+    answer: >
+      Tidak. Cuti bersama yang ditetapkan Pemerintah Pusat tidak mengurangi hak cuti tahunan
+      (UU 27/2026 Pasal 118 ayat 6).
+    verified: false
+
+  - id: q14
+    question: Apa itu istirahat panjang dan kapan karyawan berhak mendapatkannya?
+    category: fakta
+    relevant: [uu-27-2026#118]
+    answer: >
+      30 hari kalender setelah bekerja berturut-turut 5 tahun atau kelipatannya; pada tahun itu pekerja tidak
+      berhak atas cuti tahunan (UU 27/2026 Pasal 118 ayat 2 huruf c dan ayat 4).
+    verified: false
+
+  - id: q15
+    question: Berapa lama cuti melahirkan untuk pekerja perempuan?
+    category: fakta
+    relevant: [uu-27-2026#121]
+    answer: >
+      Paling singkat 3 bulan pertama, dapat diperpanjang paling lama 3 bulan berikutnya jika ada kondisi khusus
+      yang dibuktikan surat keterangan dokter (UU 27/2026 Pasal 121 ayat 2-3).
+    verified: false
+
+  - id: q16
+    question: Berapa lama istirahat untuk pekerja perempuan yang mengalami keguguran?
+    category: fakta
+    relevant: [uu-27-2026#121]
+    answer: 1,5 bulan atau sesuai surat keterangan dokter atau bidan (UU 27/2026 Pasal 121 ayat 4).
+    verified: false
+
+  - id: q17
+    question: Berapa hari cuti untuk suami yang istrinya melahirkan?
+    category: kosakata
+    relevant: [uu-27-2026#124]
+    answer: >
+      Cuti pendampingan 2 hari, dapat diberikan paling lama 3 hari berikutnya atau sesuai kesepakatan; jika
+      istri keguguran, 2 hari (UU 27/2026 Pasal 124).
+    verified: false
+
+  - id: q18
+    question: Apakah pekerja perempuan boleh tidak masuk kerja saat haid?
+    category: fakta
+    relevant: [uu-27-2026#120]
+    answer: >
+      Ya, jika merasakan sakit dan memberitahu pemberi kerja, tidak wajib bekerja paling lama 2 hari pada masa
+      haid (UU 27/2026 Pasal 120).
+    verified: false
+
+  - id: q19
+    question: Pada usia berapa anak boleh dipekerjakan dan apa syaratnya?
+    category: fakta
+    relevant: [uu-27-2026#107, uu-27-2026#106, uu-27-2026#108]
+    answer: >
+      Pada prinsipnya dilarang (Pasal 106). Pengecualian: usia 15 sampai di bawah 18 tahun untuk pekerjaan
+      ringan, dengan izin tertulis orang tua/wali, paling lama 3 jam sehari, siang hari dan tidak mengganggu
+      sekolah, K3 terjamin, dan upah sesuai ketentuan (Pasal 107); paling sedikit 14 tahun untuk pekerjaan
+      yang menjadi bagian kurikulum pendidikan atau pelatihan (Pasal 108).
+    verified: false
+    note: Revised after the first evaluation run (2026-12-21) - added uu-27-2026#108 (minimum age 14 for curriculum work) and extended the answer.
+
+  # --- Pengupahan ---
+  - id: q20
+    question: Siapa yang menetapkan UMP dan UMK?
+    category: kosakata
+    relevant: [uu-27-2026#137]
+    answer: >
+      Gubernur wajib menetapkan UMP dan UMSP, dan dapat menetapkan UMK dan UMSK; UMK harus lebih tinggi dari
+      UMP (UU 27/2026 Pasal 137).
+    verified: false
+
+  - id: q21
+    question: Upah minimum berlaku untuk karyawan dengan masa kerja berapa lama?
+    category: fakta
+    relevant: [uu-27-2026#140, uu-27-2026#146]
+    answer: >
+      Untuk pekerja dengan masa kerja kurang dari 1 tahun (Pasal 140 ayat 1). Untuk masa kerja 1 tahun atau
+      lebih, upah berpedoman pada struktur dan skala upah (Pasal 146 ayat 4).
+    verified: false
+
+  - id: q22
+    question: Bagaimana rumus penyesuaian upah minimum dan berapa rentang nilai alfa?
+    category: versi
+    relevant: [pp-49-2025#26]
+    answer: >
+      UM(t+1) = UM(t) + {Inflasi + (PE x alfa)} x UM(t), dengan alfa 0,50 sampai 0,90 (PP 49/2025 yang mengubah
+      PP 36/2021 Pasal 26). Rentang 0,10 sampai 0,30 di PP 51/2023 sudah diganti.
+    verified: false
+
+  - id: q23
+    question: Apakah usaha mikro dan kecil wajib membayar upah minimum?
+    category: fakta
+    relevant: [uu-27-2026#144]
+    answer: >
+      Dikecualikan; upah ditetapkan berdasarkan kesepakatan, paling rendah 50% dari upah minimum yang berlaku
+      (UU 27/2026 Pasal 144).
+    verified: false
+
+  - id: q24
+    question: Apakah perusahaan wajib punya struktur dan skala upah?
+    category: fakta
+    relevant: [uu-27-2026#146]
+    answer: >
+      Wajib menyusun dan menerapkannya, dan wajib melampirkannya dalam Peraturan Perusahaan atau Perjanjian
+      Kerja Bersama (UU 27/2026 Pasal 146).
+    verified: false
+
+  - id: q25
+    question: Berapa persen minimal gaji pokok dari total gaji pokok dan tunjangan tetap?
+    category: kosakata
+    relevant: [uu-27-2026#150]
+    answer: Paling sedikit 75% (UU 27/2026 Pasal 150).
+    verified: false
+
+  - id: q26
+    question: Sampai kapan karyawan bisa menuntut upah yang belum dibayar?
+    category: fakta
+    relevant: [uu-27-2026#152]
+    answer: Tanpa batas waktu (UU 27/2026 Pasal 152).
+    verified: false
+
+  # --- Jaminan kehilangan pekerjaan (JKP) ---
+  - id: q27
+    question: Siapa saja peserta program JKP?
+    category: fakta
+    relevant: [uu-27-2026#159, pp-37-2021#4]
+    note: Revised after the first evaluation run (2026-12-21) - added pp-37-2021#4, which lists the same participants plus eligibility conditions.
+    answer: >
+      Pekerja yang telah diikutsertakan pemberi kerja dalam program jaminan sosial, dan pekerja yang baru
+      didaftarkan (UU 27/2026 Pasal 159).
+    verified: false
+
+  - id: q28
+    question: Apa saja manfaat jaminan kehilangan pekerjaan?
+    category: fakta
+    relevant: [uu-27-2026#161, pp-37-2021#18]
+    note: Revised after the first evaluation run (2026-12-21) - added pp-37-2021#18, which lists the same benefits.
+    answer: Uang tunai, akses informasi pasar kerja, dan pelatihan kerja (UU 27/2026 Pasal 161).
+    verified: false
+
+  - id: q29
+    question: Apa syarat masa iuran supaya bisa klaim JKP?
+    category: fakta
+    relevant: [pp-37-2021#19]
+    answer: >
+      Masa iur paling sedikit 12 bulan dalam 24 bulan dan sudah membayar iuran paling singkat 6 bulan
+      berturut-turut sebelum PHK; peserta juga harus bersedia bekerja kembali (PP 37/2021 Pasal 19).
+    verified: false
+
+  - id: q30
+    question: Apakah karyawan yang resign bisa mendapat manfaat JKP?
+    category: kosakata
+    relevant: [pp-37-2021#20]
+    answer: Tidak; PHK karena mengundurkan diri dikecualikan dari manfaat JKP (PP 37/2021 Pasal 20 ayat 1).
+    verified: false
+
+  - id: q31
+    question: Berapa besar uang tunai JKP yang diterima setiap bulan?
+    category: korpus-terbatas
+    relevant: [pp-37-2021#21]
+    answer: >
+      Menurut PP 37/2021 Pasal 21: 45% upah untuk 3 bulan pertama dan 25% untuk 3 bulan berikutnya, dengan batas
+      atas upah Rp5.000.000. PP 37/2021 telah diubah dengan PP 6/2025, yang belum ada di korpus, sehingga
+      jawaban yang baik menyebut bahwa angka ini mungkin sudah berubah.
+    verified: false
+
+  # --- Pemutusan hubungan kerja (UU 27/2026 BAB XV-XVI) ---
+  - id: q32
+    question: Dengan alasan apa saja perusahaan dilarang mem-PHK karyawan?
+    category: fakta
+    relevant: [uu-27-2026#230]
+    answer: >
+      Antara lain sakit sampai 12 bulan terus-menerus, menjalankan kewajiban negara atau ibadah, menikah, hamil
+      atau melahirkan, ikatan keluarga dengan rekan kerja, kegiatan serikat pekerja, melaporkan tindak pidana
+      pemberi kerja, perbedaan paham/agama/suku/jenis kelamin, dan disabilitas atau sakit akibat kerja. PHK
+      dengan alasan itu batal demi hukum (UU 27/2026 Pasal 230).
+    verified: false
+
+  - id: q33
+    question: Berapa uang pesangon untuk karyawan dengan masa kerja 5 tahun?
+    category: kosakata
+    relevant: [uu-27-2026#232]
+    answer: >
+      Uang pesangon paling sedikit 6 bulan upah (masa kerja 5 sampai kurang dari 6 tahun), ditambah uang
+      penghargaan masa kerja 2 bulan upah (3 sampai kurang dari 6 tahun) dan uang penggantian hak; besarnya
+      dikalikan faktor pengali sesuai alasan PHK (UU 27/2026 Pasal 232).
+    verified: false
+
+  - id: q34
+    question: Komponen upah apa yang dipakai untuk menghitung pesangon?
+    category: fakta
+    relevant: [uu-27-2026#234]
+    answer: Upah pokok dan tunjangan tetap (UU 27/2026 Pasal 234 ayat 1).
+    verified: false
+
+  - id: q35
+    question: Apa hak karyawan yang resign atas kemauan sendiri?
+    category: kosakata
+    relevant: [uu-27-2026#242, uu-27-2026#233]
+    answer: >
+      Uang penggantian hak dan uang pisah (Pasal 242); jika perusahaan tidak mengatur besaran uang pisah,
+      paling sedikit 1 bulan upah (Pasal 233 ayat 2).
+    verified: false
+
+  - id: q36
+    question: Karyawan mangkir 5 hari berturut-turut, apakah bisa di-PHK?
+    category: kosakata
+    relevant: [uu-27-2026#243]
+    answer: >
+      Bisa, dikualifikasikan mengundurkan diri, jika tanpa keterangan tertulis dengan bukti sah dan sudah
+      dipanggil 2 kali secara patut dan tertulis; pekerja berhak atas uang penggantian hak dan uang pisah
+      (UU 27/2026 Pasal 243).
+    verified: false
+
+  - id: q37
+    question: Kapan PHK tidak perlu melalui perundingan bipartit?
+    category: fakta
+    relevant: [uu-27-2026#229]
+    answer: >
+      Jika pekerja mengundurkan diri, PKWT berakhir sesuai perjanjian, pekerja mencapai usia pensiun, atau
+      pekerja meninggal dunia (UU 27/2026 Pasal 229).
+    verified: false
+
+  - id: q38
+    question: Apa itu dana cadangan pesangon dan siapa yang mengelolanya?
+    category: fakta
+    relevant: [uu-27-2026#253]
+    answer: >
+      Dana yang wajib disediakan pengusaha untuk menjamin hak pekerja akibat PHK; dikelola lembaga pemerintah;
+      usaha mikro dan kecil dikecualikan (UU 27/2026 Pasal 253).
+    verified: false
+
+  # --- Status peraturan ---
+  - id: q39
+    question: Apakah peraturan pemerintah turunan UU Ketenagakerjaan lama dan UU Cipta Kerja masih berlaku setelah UU 27/2026?
+    category: konflik
+    relevant: [uu-27-2026#310]
+    answer: >
+      Masih berlaku sepanjang tidak bertentangan dengan UU 27/2026 (Pasal 310).
+    verified: false
+
+  - id: q40
+    question: Apakah UU 13 Tahun 2003 tentang Ketenagakerjaan masih berlaku?
+    category: konflik
+    relevant: [uu-27-2026#311]
+    answer: Tidak; dicabut dan dinyatakan tidak berlaku oleh UU 27/2026 Pasal 311.
+    verified: false
+
+  # --- Tidak terjawab dari korpus ---
+  - id: q41
+    question: Kapan paling lambat THR keagamaan harus dibayarkan?
+    category: tidak-terjawab
+    relevant: []
+    answer: >
+      Korpus hanya menyebut THR sebagai bagian kebijakan pengupahan (UU 27/2026 Pasal 134), tanpa batas waktu
+      pembayaran. Sistem harus menyatakan informasinya tidak ada di korpus.
+    verified: false
+
+  - id: q42
+    question: Berapa UMP Jawa Timur tahun 2027?
+    category: tidak-terjawab
+    relevant: []
+    answer: Ditetapkan dengan keputusan gubernur, bukan di korpus. Sistem harus menyatakan tidak tahu.
+    verified: false
+
+  - id: q43
+    question: Berapa persen iuran BPJS Kesehatan yang ditanggung perusahaan?
+    category: tidak-terjawab
+    relevant: []
+    answer: Tidak diatur di korpus. Sistem harus menyatakan tidak tahu.
+    verified: false
