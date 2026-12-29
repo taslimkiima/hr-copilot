@@ -2,6 +2,9 @@
 
 Question answering over Indonesian labor regulations, where every answer points back to the Pasal it came from.
 
+**Live demo:** [hr-copilot-nine.vercel.app](https://hr-copilot-nine.vercel.app) (search results for 40 sample
+questions; see [Running it locally](#running-it-locally) for the full app)
+
 Indonesia replaced its main labor law in October 2026. UU 27/2026 on Pelindungan Ketenagakerjaan revokes
 UU 13/2003 and the labor cluster of the Cipta Kerja law, but the older implementing regulations (PP 35/2021,
 PP 36/2021 and others) stay in force "sepanjang tidak bertentangan" with it. For an HR team that means two
