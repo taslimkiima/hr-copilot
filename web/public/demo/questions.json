@@ -1,0 +1,203 @@
+{
+ "corpus": [
+  "UU 27/2026",
+  "PP 35/2021",
+  "PP 36/2021",
+  "PP 51/2023",
+  "PP 49/2025",
+  "PP 37/2021"
+ ],
+ "with_answers": false,
+ "groups": [
+  {
+   "topic": "Kontrak kerja (PKWT) dan outsourcing",
+   "questions": [
+    {
+     "id": "q01",
+     "question": "Berapa lama maksimal kontrak kerja PKWT dan berapa kali boleh diperpanjang?"
+    },
+    {
+     "id": "q02",
+     "question": "Kapan perusahaan harus memberi tahu karyawan kontrak bahwa kontraknya akan diperpanjang?"
+    },
+    {
+     "id": "q03",
+     "question": "Bolehkah karyawan kontrak diberi masa probation?"
+    },
+    {
+     "id": "q04",
+     "question": "Berapa lama masa percobaan untuk karyawan tetap dan berapa gaji minimal selama masa percobaan?"
+    },
+    {
+     "id": "q05",
+     "question": "Berapa besar uang kompensasi untuk pekerja PKWT yang kontraknya 12 bulan?"
+    },
+    {
+     "id": "q06",
+     "question": "Jika perusahaan mengakhiri kontrak PKWT sebelum waktunya, apa yang harus dibayar?"
+    },
+    {
+     "id": "q07",
+     "question": "Apakah perusahaan boleh menahan ijazah karyawan sebagai jaminan?"
+    },
+    {
+     "id": "q08",
+     "question": "Apa akibatnya jika pekerja outsourcing dipakai untuk pekerjaan yang berhubungan langsung dengan produksi?"
+    }
+   ]
+  },
+  {
+   "topic": "Jam kerja, lembur, dan cuti",
+   "questions": [
+    {
+     "id": "q09",
+     "question": "Berapa jam kerja normal dalam seminggu?"
+    },
+    {
+     "id": "q10",
+     "question": "Berapa jam maksimal lembur per hari dan per minggu?"
+    },
+    {
+     "id": "q11",
+     "question": "Bagaimana cara menghitung upah lembur?"
+    },
+    {
+     "id": "q12",
+     "question": "Berapa hari cuti tahunan yang wajib diberikan perusahaan?"
+    },
+    {
+     "id": "q13",
+     "question": "Apakah cuti bersama boleh memotong jatah cuti tahunan karyawan?"
+    },
+    {
+     "id": "q14",
+     "question": "Apa itu istirahat panjang dan kapan karyawan berhak mendapatkannya?"
+    },
+    {
+     "id": "q15",
+     "question": "Berapa lama cuti melahirkan untuk pekerja perempuan?"
+    },
+    {
+     "id": "q16",
+     "question": "Berapa lama istirahat untuk pekerja perempuan yang mengalami keguguran?"
+    },
+    {
+     "id": "q17",
+     "question": "Berapa hari cuti untuk suami yang istrinya melahirkan?"
+    },
+    {
+     "id": "q18",
+     "question": "Apakah pekerja perempuan boleh tidak masuk kerja saat haid?"
+    },
+    {
+     "id": "q19",
+     "question": "Pada usia berapa anak boleh dipekerjakan dan apa syaratnya?"
+    }
+   ]
+  },
+  {
+   "topic": "Upah",
+   "questions": [
+    {
+     "id": "q20",
+     "question": "Siapa yang menetapkan UMP dan UMK?"
+    },
+    {
+     "id": "q21",
+     "question": "Upah minimum berlaku untuk karyawan dengan masa kerja berapa lama?"
+    },
+    {
+     "id": "q22",
+     "question": "Bagaimana rumus penyesuaian upah minimum dan berapa rentang nilai alfa?"
+    },
+    {
+     "id": "q23",
+     "question": "Apakah usaha mikro dan kecil wajib membayar upah minimum?"
+    },
+    {
+     "id": "q24",
+     "question": "Apakah perusahaan wajib punya struktur dan skala upah?"
+    },
+    {
+     "id": "q25",
+     "question": "Berapa persen minimal gaji pokok dari total gaji pokok dan tunjangan tetap?"
+    },
+    {
+     "id": "q26",
+     "question": "Sampai kapan karyawan bisa menuntut upah yang belum dibayar?"
+    }
+   ]
+  },
+  {
+   "topic": "Jaminan kehilangan pekerjaan (JKP)",
+   "questions": [
+    {
+     "id": "q27",
+     "question": "Siapa saja peserta program JKP?"
+    },
+    {
+     "id": "q28",
+     "question": "Apa saja manfaat jaminan kehilangan pekerjaan?"
+    },
+    {
+     "id": "q29",
+     "question": "Apa syarat masa iuran supaya bisa klaim JKP?"
+    },
+    {
+     "id": "q30",
+     "question": "Apakah karyawan yang resign bisa mendapat manfaat JKP?"
+    },
+    {
+     "id": "q31",
+     "question": "Berapa besar uang tunai JKP yang diterima setiap bulan?"
+    }
+   ]
+  },
+  {
+   "topic": "PHK dan pesangon",
+   "questions": [
+    {
+     "id": "q32",
+     "question": "Dengan alasan apa saja perusahaan dilarang mem-PHK karyawan?"
+    },
+    {
+     "id": "q33",
+     "question": "Berapa uang pesangon untuk karyawan dengan masa kerja 5 tahun?"
+    },
+    {
+     "id": "q34",
+     "question": "Komponen upah apa yang dipakai untuk menghitung pesangon?"
+    },
+    {
+     "id": "q35",
+     "question": "Apa hak karyawan yang resign atas kemauan sendiri?"
+    },
+    {
+     "id": "q36",
+     "question": "Karyawan mangkir 5 hari berturut-turut, apakah bisa di-PHK?"
+    },
+    {
+     "id": "q37",
+     "question": "Kapan PHK tidak perlu melalui perundingan bipartit?"
+    },
+    {
+     "id": "q38",
+     "question": "Apa itu dana cadangan pesangon dan siapa yang mengelolanya?"
+    }
+   ]
+  },
+  {
+   "topic": "Status peraturan",
+   "questions": [
+    {
+     "id": "q39",
+     "question": "Apakah peraturan pemerintah turunan UU Ketenagakerjaan lama dan UU Cipta Kerja masih berlaku setelah UU 27/2026?"
+    },
+    {
+     "id": "q40",
+     "question": "Apakah UU 13 Tahun 2003 tentang Ketenagakerjaan masih berlaku?"
+    }
+   ]
+  }
+ ]
+}

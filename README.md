@@ -146,6 +146,11 @@ uvicorn api.main:app --port 8000
 cd web && npm install && npm run dev   # http://localhost:3000
 ```
 
+The online demo is the same front end in a static mode. The backend needs a database and about a gigabyte of
+models, which free hosting does not offer, so [`scripts/build_demo.py`](scripts/build_demo.py) runs the 40
+answerable evaluation questions through the real pipeline and saves the results in `web/public/demo/`. A build on
+Vercel switches to that mode automatically; set `NEXT_PUBLIC_API_URL` there to point it at a live API instead.
+
 Generated answers need a Claude API key. Copy `.env.example` to `.env` and fill in `ANTHROPIC_API_KEY` (or sign in
 with `ant auth login`). Without a key, the app and `scripts/ask.py` still work as a search tool and show the
 relevant Pasal. A smaller Streamlit demo is in [`app/`](app/).

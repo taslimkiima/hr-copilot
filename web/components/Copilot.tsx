@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import AnswerText from "./AnswerText";
-import { ask, getMeta, type AskResponse, type Meta } from "@/lib/api";
+import { DEMO, NotInDemo, REPO_URL, ask, getMeta, type AskResponse, type Meta } from "@/lib/api";
 
 function Elapsed({ since }: { since: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -22,6 +22,7 @@ export default function Copilot() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [result, setResult] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
   const [highlight, setHighlight] = useState<number | null>(null);
   const citeRefs = useRef<Record<number, HTMLLIElement | null>>({});
 
@@ -36,12 +37,18 @@ export default function Copilot() {
     if (text.length < 3 || loading) return;
     setQuestion(text);
     setError(null);
+    setSuggestions([]);
     setResult(null);
     setStartedAt(Date.now());
     try {
       setResult(await ask(text, k, useLlm));
       setApiDown(false);
     } catch (e) {
+      if (e instanceof NotInDemo) {
+        setError("Versi online ini hanya berisi pertanyaan contoh di bawah. Pertanyaan bebas bisa dicoba dengan menjalankan proyeknya secara lokal.");
+        setSuggestions(e.suggestions);
+        return;
+      }
       setError(e instanceof TypeError ? "API tidak dapat dihubungi. Pastikan server FastAPI berjalan." : String((e as Error).message));
     } finally {
       setStartedAt(null);
@@ -56,7 +63,13 @@ export default function Copilot() {
   return (
     <div className="mx-auto w-full max-w-5xl px-5 py-10">
       <header className="mb-8">
-        <p className="text-sm font-medium uppercase tracking-wide text-teal-700 dark:text-teal-400">HR Copilot</p>
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-medium uppercase tracking-wide text-teal-700 dark:text-teal-400">HR Copilot</p>
+          <a href={REPO_URL} target="_blank" rel="noreferrer"
+            className="text-sm text-zinc-600 underline-offset-4 hover:text-teal-800 hover:underline dark:text-zinc-400 dark:hover:text-teal-300">
+            Kode dan evaluasi di GitHub →
+          </a>
+        </div>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">Tanya peraturan ketenagakerjaan, dapat jawaban bersumber Pasal.</h1>
         <p className="mt-2 max-w-3xl text-zinc-600 dark:text-zinc-400">
           Jawaban hanya dari teks peraturan yang berlaku, dengan kutipan ke Pasal dan ayatnya. Jika PP bertentangan
@@ -73,7 +86,16 @@ export default function Copilot() {
         )}
       </header>
 
-      {apiDown && (
+      {DEMO && (
+        <div className="mb-6 rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+          Ini versi demo. Hasil pencarian untuk {meta ? meta.examples.length : "sejumlah"} pertanyaan contoh sudah dihitung
+          sebelumnya dengan sistem yang sama (pencarian vektor, reranker, aturan hierarki UU dan PP), karena backend-nya
+          terlalu berat untuk hosting gratis. Pilih pertanyaan di bawah. Untuk pertanyaan bebas dan jawaban tertulis,
+          jalankan proyeknya secara lokal; caranya ada di README.
+        </div>
+      )}
+
+      {apiDown && !DEMO && (
         <div className="mb-6 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
           API belum berjalan. Jalankan <code className="font-mono">uvicorn api.main:app --port 8000</code> dari folder proyek.
         </div>
@@ -103,6 +125,7 @@ export default function Copilot() {
           className="w-full resize-none bg-transparent text-lg outline-none placeholder:text-zinc-400"
         />
         <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-zinc-100 pt-3 text-sm dark:border-zinc-800">
+          {!DEMO && (<>
           <label className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
             Pasal untuk konteks
             <select value={k} onChange={(e) => setK(Number(e.target.value))}
@@ -114,6 +137,7 @@ export default function Copilot() {
             <input type="checkbox" checked={useLlm} onChange={(e) => setUseLlm(e.target.checked)} className="accent-teal-700" />
             Jawab dengan Claude
           </label>
+          </>)}
           <button type="submit" disabled={loading || question.trim().length < 3}
             className="ml-auto rounded-lg bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50">
             {loading ? "Memproses…" : "Tanya"}
@@ -121,7 +145,7 @@ export default function Copilot() {
         </div>
       </form>
 
-      {meta && !result && !loading && (
+      {meta && !DEMO && !result && !loading && (
         <div className="mt-4 flex flex-wrap gap-2">
           {meta.examples.map((ex) => (
             <button key={ex} type="button" onClick={() => submit(ex)}
@@ -135,12 +159,28 @@ export default function Copilot() {
       {loading && startedAt && (
         <div className="mt-8 animate-pulse text-zinc-600 dark:text-zinc-400" aria-live="polite">
           Mencari Pasal dan menyusun jawaban… <Elapsed since={startedAt} />
-          <p className="text-sm">Pertanyaan pertama setelah server menyala bisa sampai 30 detik karena model sedang dimuat.</p>
+          {!DEMO && <p className="text-sm">Pertanyaan pertama setelah server menyala bisa sampai 30 detik karena model sedang dimuat.</p>}
         </div>
       )}
 
       {error && (
-        <div className="mt-8 rounded-lg border border-red-300 bg-red-50 p-3 text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">{error}</div>
+        <div className="mt-8 rounded-lg border border-red-300 bg-red-50 p-3 text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
+          {error}
+          {suggestions.length > 0 && (
+            <div className="mt-3">
+              <p className="text-sm">Pertanyaan serupa yang tersedia:</p>
+              <ul className="mt-1 space-y-1">
+                {suggestions.map((sug) => (
+                  <li key={sug}>
+                    <button type="button" onClick={() => submit(sug)} className="text-left text-sm underline underline-offset-2 hover:text-red-950 dark:hover:text-white">
+                      {sug}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
 
       {result && (
@@ -155,7 +195,13 @@ export default function Copilot() {
             {result.answer ? (
               <AnswerText text={result.answer} onCite={showCitation} />
             ) : (
-              !result.notice && <p className="text-zinc-500">Mode pencarian saja: lihat Pasal di samping.</p>
+              !result.notice && (
+                <p className="text-zinc-600 dark:text-zinc-400">
+                  {DEMO
+                    ? "Versi demo menampilkan Pasal hasil pencarian. Saat dijalankan dengan Claude API, jawaban tertulis disusun dari Pasal-Pasal ini dengan kutipan [n] ke teks aslinya."
+                    : "Mode pencarian saja: lihat Pasal di samping."}
+                </p>
+              )
             )}
 
             {result.citations.length > 0 && (
@@ -175,7 +221,7 @@ export default function Copilot() {
               </>
             )}
             <p className="mt-6 text-xs text-zinc-500">
-              {result.seconds} detik{result.model && ` · ${result.model}`}
+              {DEMO ? `Dihitung sebelumnya; waktu proses asli ${result.seconds} detik` : `${result.seconds} detik`}{result.model && ` · ${result.model}`}
               {result.usage.input_tokens !== undefined && ` · ${result.usage.input_tokens} input / ${result.usage.output_tokens} output token`}
               {" · "}Bukan nasihat hukum; periksa teks resmi peraturan.
             </p>
@@ -209,6 +255,31 @@ export default function Copilot() {
             </ul>
           </section>
         </div>
+      )}
+
+      {DEMO && meta?.groups && !loading && (
+        <section aria-labelledby="contoh" className="mt-10">
+          <h2 id="contoh" className="mb-3 text-lg font-semibold">{result ? "Coba pertanyaan lain" : "Pertanyaan contoh"}</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {meta.groups.map((g, gi) => (
+              <details key={g.topic} open={!result && gi < 2} className="rounded-lg border border-zinc-200 dark:border-zinc-800">
+                <summary className="cursor-pointer p-3 text-sm font-medium">
+                  {g.topic} <span className="font-normal text-zinc-500">({g.questions.length})</span>
+                </summary>
+                <ul className="space-y-1 border-t border-zinc-200 p-3 dark:border-zinc-800">
+                  {g.questions.map((q) => (
+                    <li key={q.id}>
+                      <button type="button" onClick={() => { submit(q.question); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                        className="text-left text-sm text-zinc-700 hover:text-teal-800 hover:underline dark:text-zinc-300 dark:hover:text-teal-300">
+                        {q.question}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );
